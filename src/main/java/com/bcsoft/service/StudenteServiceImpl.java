@@ -9,15 +9,7 @@ import org.springframework.stereotype.Service;
 import com.bcsoft.model.Studente;
 import com.bcsoft.repository.StudenteRepository;
 
-/*
- * @Service indica che è una classe intermedia con metodi di utilità
- * implementa ed espone le finzionalità dell'applicazione
- * 
- * Controller -> Service -> Repository -> Database
- * Controller: gestisce le richeste HTTP
- * Service: contiene la logica applicativa
- * Repository: comunica col database
- */
+
 @Service
 public class StudenteServiceImpl implements StudenteService {
 

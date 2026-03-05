@@ -20,31 +20,13 @@ public class Libro {
 
 	private String titolo;
 
-	/*
-	 * Per impostare la chiave esterna verso la tabella Studente impostiamo due
-	 * attributo uno di tipo intero per la chiave primaria idStudente e l'altro di
-	 * tipo Studente studente
-	 * 
-	 * il primo controlla il valore nel database il secondo è solo per leggere
-	 * l'oggetto collegato
-	 * 
-	 */
 	@Column(name = "id_studente")
 	@Nullable // permette il valore null
 	private int idStudente; // salvare la chiave esterna
 
-	/*
-	 * insertable = false, updatable = false JPA non utilizza il campo studente per
-	 * fare le operazioni di INSERT e UPDATE
-	 */
 	@ManyToOne
 	@JoinColumn(name = "id_studente", insertable = false, updatable = false, nullable = true)
 	private Studente studente; // leggere l'oggetto
-
-	/// In alternativa a:
-//	@ManyToOne
-//	@JoinColumn(name = "id_studente")
-//	private Studente studente;
 
 	public Libro() {
 		super();

@@ -21,20 +21,7 @@ public class LibroController {
 	@Autowired
 	private LibroServiceImpl libroService;
 	
-	/*
-	 * ModelAndView è una classe di Spring MVC che specifica i model (i dati) e le viste (le 
-	 * pagine web), serve per combinare i dati da passare alla vista (model) con le pagine
-	 * HTML (view)
-	 * 
-	 * addObject() aggiunge al modello il nome listaLibri associato alla lista ottenuta
-	 * La view potrà accedere a questa variabile listaLibri 
-	 * 
-	 * setViewName() indica a Spring quale template mostrare
-	 * 
-	 * return modelAndView -> restituisce l'oggetto contenente i dati (listaLibri) e la 
-	 * vista (listaLibri.html)
-	 */
-	
+//
 	@RequestMapping("/findAllLibri")
 	public ModelAndView findAllLibri() {
 		ModelAndView modelAndView = new ModelAndView();
