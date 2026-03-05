@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html 
+	lang="en"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+	<head>
+		<title>Home Page Libri</title>
+	</head>
+	
+	<body>
+		<div align="center">
+		
+			<h1>Lista dei libri collegati agli studenti</h1>
+			
+			<table border="1">
+			
+				<tr>
+					<th>Id Libro</th>
+					<th>Titolo Libro</th>
+					<th>Studente</th>
+					
+				</tr>
+				<tr th:if="${listaLibri.empty}">
+						<td colspan="2">Non sono stati trovati Libri</td>
+				</tr>
+				<tr th:each= "libro : ${listaLibri}">
+					<td th:text=${libro.id}></td>
+					<td th:text=${libro.titolo}></td>
+					<td th:text="${libro.studente.nome + ' ' + libro.studente.cognome}"></td>
+							
+				</tr>
+			</table>
+			
+			<a th:href="@{/}">Home</a>
+		
+		</div>
+	</body>
+
+
+</html>

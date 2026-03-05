@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html 
+	lang="en"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+	<head>
+		<title>Home Page</title>
+	</head>
+	
+	<body>
+		<div align="center">
+		
+			<h1>Benvenuto nel progetto MVC</h1>
+			
+			<table border="1">
+			
+				<tr>
+					<th>Nome Studente</th>
+					<th>Cognome Studente</th>
+					<th>Email Studente</th>
+					<th>Aggiorna Studente</th>
+					<th>Elimina Studente</th>
+				</tr>
+				<tr th:each= "studente : ${listStudenti}">
+					<td th:text=${studente.nome}></td>
+					<td th:text=${studente.cognome}></td>
+					<td th:text=${studente.email}></td>
+					<td><a th:href="@{/aggiornaStudente/{id}(id=${studente.id})}">Aggiorna</a></td>
+					<td><a th:href="@{/eliminaStudente/{id}(id=${studente.id})}">Elimina</a></td>
+					
+				</tr>
+			</table>
+			
+			<a th:href="@{/studenteForm}">Aggiungi un nuovo Studente</a>
+			<a th:href="@{/findAllLibri}">Lista dei libri</a>
+		
+		</div>
+	</body>
+
+
+</html>
